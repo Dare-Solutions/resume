@@ -36,7 +36,8 @@
       desc: "Gestion d'événements et d'invitations : création d'événements, invitations par e-mail ou par lien, QR code par invité, suivi des réponses et contrôle des entrées par scan depuis l'application mobile. L'APK Android est construit par GitHub Actions.",
       services: 'Architecture, backend, mobile, DevOps',
       status: 'Déployé sur cluster k3s',
-      stack: ['Spring Boot 3', 'Java 21', 'PostgreSQL', 'RabbitMQ', 'MinIO', 'React Native', 'TypeScript']
+      stack: ['Spring Boot 3', 'Java 21', 'PostgreSQL', 'RabbitMQ', 'MinIO', 'React Native', 'TypeScript'],
+      url: 'http://eventmaster.167.86.124.136.nip.io/', linkLabel: 'Voir la plateforme ↗'
     },
     {
       id: 'handyhive', title: 'HandyHive', type: 'mobile backend', typeLabel: 'Marketplace mobile',
