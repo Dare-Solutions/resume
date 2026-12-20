@@ -16,7 +16,8 @@
       desc: "Plateforme complète de lecture et de publication de webtoons, de BD et de romans : une API, un site public, une console d'administration et une application mobile. Chaque fusion sur la branche principale construit les images Docker et les déploie automatiquement sur un cluster Kubernetes (k3s).",
       services: 'Conception, développement, CI/CD',
       status: 'Déployé sur cluster k3s',
-      stack: ['NestJS', 'Prisma', 'Next.js', 'Expo', 'Docker', 'k3s', 'GitHub Actions']
+      stack: ['NestJS', 'Prisma', 'Next.js', 'Expo', 'Docker', 'k3s', 'GitHub Actions'],
+      url: 'https://ktoon.167.86.124.136.nip.io/fr', linkLabel: 'Voir la plateforme ↗'
     },
     {
       id: 'lingoprepa', title: 'LingoPrépa', type: 'app', typeLabel: 'Application web',
