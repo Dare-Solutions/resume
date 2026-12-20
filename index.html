@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Osée Eboua Epane · Développeur Full Stack Java / Spring Boot</title>
-  <meta name="description" content="Ingénieur développeur Full Stack à Yaoundé : Java, Spring Boot, Angular, React. Applications métier pour la banque et les entreprises, de l'analyse au déploiement.">
+  <meta name="description" content="Ingénieur développeur Full Stack à Yaoundé : Java, Spring Boot, Angular, React, Flutter, Kubernetes. Applications métier et produits web et mobiles, de l'analyse au déploiement.">
   <meta name="author" content="Osée Eboua Epane">
   <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)">
@@ -127,6 +127,11 @@
             automatisation avec UiPath et gestion de processus avec Alfresco.
           </p>
           <p>
+            En parallèle, je conçois et livre mes propres produits web et mobiles, de l'idée au déploiement : une plateforme
+            de webtoons, une application de préparation au TCF Canada, une marketplace de services, des applications Flutter.
+            Ils tournent sur un cluster Kubernetes (k3s) que j'administre, avec des déploiements automatisés par GitHub Actions.
+          </p>
+          <p>
             Je travaille en Scrum, je teste ce que je livre (JUnit, SonarQube) et je reste attentif à l'expérience utilisateur :
             je fais aussi de l'UI/UX et de l'identité visuelle.
           </p>
@@ -134,7 +139,7 @@
         <dl class="stats">
           <div><dt>2017</dt><dd>Premier poste en IT et télécoms</dd></div>
           <div><dt>5 ans</dt><dd>En banque, chez Afriland First Bank</dd></div>
-          <div><dt>9</dt><dd>Projets clients présentés ci-dessous</dd></div>
+          <div><dt>19</dt><dd>Projets présentés ci-dessous, web, mobile et backend</dd></div>
         </dl>
       </div>
     </section>
@@ -253,27 +258,32 @@
         <article class="skill reveal">
           <h3>Backend</h3>
           <ul class="chips chips--strong"><li>Java 8 / 11</li><li>Spring Boot</li><li>Spring Data JPA</li><li>Spring Security</li></ul>
-          <ul class="chips"><li>Spring Cloud (Eureka, Zuul, Hystrix)</li><li>Laravel</li><li>Node.js</li><li>Django</li><li>Jasper Reports</li><li>Tomcat</li><li>JBoss</li></ul>
+          <ul class="chips"><li>Spring Cloud (Eureka, Zuul, Hystrix)</li><li>NestJS / Prisma</li><li>Go (Fiber)</li><li>Laravel</li><li>Node.js</li><li>Django</li><li>RabbitMQ</li><li>Jasper Reports</li><li>Tomcat</li><li>JBoss</li></ul>
         </article>
         <article class="skill reveal">
           <h3>Frontend</h3>
           <ul class="chips chips--strong"><li>Angular</li><li>React</li><li>Vue.js</li><li>TypeScript</li></ul>
-          <ul class="chips"><li>JavaScript</li><li>HTML / CSS</li><li>Bootstrap</li><li>Material Design</li></ul>
+          <ul class="chips"><li>Next.js</li><li>JavaScript</li><li>HTML / CSS</li><li>htmx</li><li>Bootstrap</li><li>Material Design</li></ul>
         </article>
         <article class="skill reveal">
           <h3>Données</h3>
           <ul class="chips chips--strong"><li>PostgreSQL</li><li>MySQL</li></ul>
-          <ul class="chips"><li>Informix</li><li>DbVisualizer</li></ul>
+          <ul class="chips"><li>Redis</li><li>Supabase</li><li>PostGIS</li><li>MinIO</li><li>Informix</li></ul>
         </article>
         <article class="skill reveal">
           <h3>DevOps &amp; qualité</h3>
-          <ul class="chips chips--strong"><li>Docker</li><li>GitLab CI</li><li>Maven</li></ul>
-          <ul class="chips"><li>Jenkins</li><li>SonarQube</li><li>JUnit</li><li>SVN</li><li>Linux (Ubuntu)</li><li>cPanel</li></ul>
+          <ul class="chips chips--strong"><li>Docker</li><li>Kubernetes (k3s)</li><li>GitHub Actions</li><li>GitLab CI</li></ul>
+          <ul class="chips"><li>Maven</li><li>Jenkins</li><li>SonarQube</li><li>JUnit</li><li>SVN</li><li>Linux (Ubuntu)</li><li>cPanel</li></ul>
+        </article>
+        <article class="skill reveal">
+          <h3>Mobile</h3>
+          <ul class="chips chips--strong"><li>Flutter</li><li>React Native / Expo</li></ul>
+          <ul class="chips"><li>Kotlin</li><li>Dart</li><li>Electron</li></ul>
         </article>
         <article class="skill reveal">
           <h3>Automatisation &amp; ECM</h3>
           <ul class="chips chips--strong"><li>UiPath (RPA)</li><li>Alfresco APS / ACS</li></ul>
-          <ul class="chips"><li>Liferay</li><li>BPM</li></ul>
+          <ul class="chips"><li>n8n</li><li>Liferay</li><li>BPM</li></ul>
         </article>
         <article class="skill reveal">
           <h3>Design &amp; produit</h3>
@@ -288,11 +298,13 @@
       <div class="section__head section__head--row reveal">
         <div>
           <p class="kicker">04 — Projets</p>
-          <h2 id="work-title">Réalisations pour des clients</h2>
+          <h2 id="work-title">Projets et réalisations</h2>
         </div>
         <div class="filters" role="group" aria-label="Filtrer les projets">
           <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Tous</button>
           <button type="button" class="filter" data-filter="app" aria-pressed="false">Applications web</button>
+          <button type="button" class="filter" data-filter="mobile" aria-pressed="false">Mobile</button>
+          <button type="button" class="filter" data-filter="backend" aria-pressed="false">Backend &amp; DevOps</button>
           <button type="button" class="filter" data-filter="site" aria-pressed="false">Sites web</button>
           <button type="button" class="filter" data-filter="brand" aria-pressed="false">Identité visuelle</button>
         </div>
@@ -383,7 +395,10 @@
         <p class="modal__desc"></p>
         <dl class="modal__facts"></dl>
         <ul class="chips modal__stack"></ul>
-        <a class="btn modal__link" target="_blank" rel="noopener">Voir le projet ↗</a>
+        <div class="modal__actions">
+          <a class="btn modal__link" target="_blank" rel="noopener">Voir le projet ↗</a>
+          <a class="btn btn--ghost modal__repo" target="_blank" rel="noopener">Voir le code ↗</a>
+        </div>
       </div>
     </div>
   </dialog>

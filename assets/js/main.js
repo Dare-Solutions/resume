@@ -8,6 +8,102 @@
      dans assets/img/projects/<id>/ (1.webp, 2.webp, …).
      --------------------------------------------------------------------- */
   var PROJECTS = [
+    /* --- Produits récents (dépôts GitHub) --------------------------------- */
+    {
+      id: 'ktoon', title: 'KToon', type: 'app mobile', typeLabel: 'Plateforme web & mobile',
+      year: '2026', images: 2, cover: 1,
+      summary: 'Plateforme de lecture et de publication de webtoons, BD et romans.',
+      desc: "Plateforme complète de lecture et de publication de webtoons, de BD et de romans : une API, un site public, une console d'administration et une application mobile. Chaque fusion sur la branche principale construit les images Docker et les déploie automatiquement sur un cluster Kubernetes (k3s).",
+      services: 'Conception, développement, CI/CD',
+      status: 'Déployé sur cluster k3s',
+      stack: ['NestJS', 'Prisma', 'Next.js', 'Expo', 'Docker', 'k3s', 'GitHub Actions']
+    },
+    {
+      id: 'lingoprepa', title: 'LingoPrépa', type: 'app', typeLabel: 'Application web',
+      year: '2026', images: 2,
+      summary: 'Préparation au TCF Canada et à l’IELTS, avec corrections personnalisées.',
+      desc: "Plateforme de préparation au TCF Canada (français) et à l'IELTS General Training (anglais) : simulations d'examen, corrections détaillées générées par IA, suivi de progression, paiement mobile et console d'administration.",
+      services: 'Conception, développement, déploiement continu',
+      status: 'En ligne',
+      stack: ['JavaScript', 'Supabase', 'PostgreSQL', 'Netlify Functions', 'NotchPay', 'API Claude'],
+      url: 'https://tcf-dare-136596.netlify.app'
+    },
+    {
+      id: 'eventmaster', title: 'EventMaster', type: 'app mobile backend', typeLabel: 'Application web & mobile',
+      year: '2026', images: 0, colors: ['#4f46e5', '#7c3aed'],
+      summary: 'Événements et invitations : RSVP, QR code par invité et contrôle des entrées.',
+      desc: "Gestion d'événements et d'invitations : création d'événements, invitations par e-mail ou par lien, QR code par invité, suivi des réponses et contrôle des entrées par scan depuis l'application mobile. L'APK Android est construit par GitHub Actions.",
+      services: 'Architecture, backend, mobile, DevOps',
+      status: 'Déployé sur cluster k3s',
+      stack: ['Spring Boot 3', 'Java 21', 'PostgreSQL', 'RabbitMQ', 'MinIO', 'React Native', 'TypeScript']
+    },
+    {
+      id: 'handyhive', title: 'HandyHive', type: 'mobile backend', typeLabel: 'Marketplace mobile',
+      year: '2026', images: 0, colors: ['#d97706', '#b45309'],
+      summary: 'Marketplace de services à la personne : apps client, prestataire et partenaire.',
+      desc: "Marketplace de services à la personne avec une application client, une application prestataire, une application partenaire et une console web. J'ai conçu un backend Go qui remplace progressivement Firebase, application par application, sans interrompre le service.",
+      services: 'Backend Go et migration depuis Firebase',
+      status: 'En préproduction',
+      stack: ['Go', 'Fiber', 'PostgreSQL / PostGIS', 'Redis', 'MinIO', 'Flutter', 'Firebase']
+    },
+    {
+      id: 'pawapay-router', title: 'Routeur de paiements', type: 'backend', typeLabel: 'Backend & DevOps',
+      year: '2026', images: 0, colors: ['#0f766e', '#115e59'],
+      summary: 'Redistribue les callbacks de paiement pawaPay vers plusieurs plateformes.',
+      desc: "pawaPay n'accepte qu'une URL de callback par compte. Ce service reçoit les notifications de paiement et les transmet à la bonne plateforme, signées en HMAC : déduplication, relances progressives, reprise manuelle et fonctionnement sur plusieurs pods sans double envoi.",
+      services: 'Conception et développement',
+      status: 'Déployé sur cluster k3s',
+      stack: ['Spring Boot 3.5', 'Java 21', 'PostgreSQL', 'Flyway', 'htmx', 'Kubernetes']
+    },
+    {
+      id: 'huru', title: 'Huru', type: 'mobile brand', typeLabel: 'Application mobile',
+      year: '2026', images: 3,
+      summary: 'Suivi des jours sans rechute, avec des données chiffrées sur le téléphone.',
+      desc: "Application mobile d'aide contre l'addiction : on se fixe un objectif en jours et on valide chaque journée tenue. Les données restent sur le téléphone, dans une base chiffrée. J'ai aussi réalisé l'identité visuelle, les maquettes et le cahier des charges produit.",
+      services: 'Produit, design, développement',
+      status: 'En développement',
+      stack: ['Flutter', 'Dart', 'SQLCipher', 'Drift', 'GitHub Actions']
+    },
+    {
+      id: 'flux', title: 'Flux', type: 'mobile', typeLabel: 'Application mobile',
+      year: '2026', images: 1,
+      summary: 'Consommation de données en direct, canal par canal : Wi-Fi, mobile, USB, Bluetooth.',
+      desc: "Application Android et iOS qui affiche en direct la consommation de données du téléphone, par canal et par application. Rien n'est envoyé : l'application ne demande même pas l'accès à Internet. Chaque push construit un AAB signé et le publie sur la piste de test Google Play.",
+      services: 'Conception et développement',
+      status: 'En test sur Google Play',
+      stack: ['Flutter', 'Kotlin', 'Swift', 'GitHub Actions'],
+      repo: 'https://github.com/Dare-Solutions/data-control'
+    },
+    {
+      id: 'raven', title: 'Raven', type: 'mobile', typeLabel: 'Navigateur Windows & Android',
+      year: '2026', images: 1,
+      summary: 'Navigateur privé avec proxy intégré et bloqueur de publicités.',
+      desc: "Navigateur rapide et privé pour Windows et Android : proxy intégré (HTTP, SOCKS) avec sélection automatique du serveur le plus rapide, bloqueur de publicités et de traqueurs, navigation privée. Les installeurs sont produits automatiquement par GitHub Actions.",
+      services: 'Conception et développement',
+      status: 'En développement',
+      stack: ['Electron', 'TypeScript', 'React', 'Kotlin', 'GitHub Actions'],
+      repo: 'https://github.com/oseeeb/raven'
+    },
+    {
+      id: 'n8n', title: 'Automatisations n8n', type: 'backend', typeLabel: 'Backend & DevOps',
+      year: '2026', images: 0, colors: ['#be123c', '#9f1239'],
+      summary: 'Moteur de workflows n8n sur k3s, avec des workflows versionnés et déployés en CI.',
+      desc: "Instance n8n déployée sur le cluster Kubernetes, à côté des autres services. Les workflows sont des fichiers JSON versionnés dans Git, validés puis déployés par GitHub Actions, par exemple pour publier automatiquement les annonces de KToon sur les réseaux sociaux.",
+      services: 'Infrastructure et automatisation',
+      stack: ['n8n', 'Kubernetes (k3s)', 'PostgreSQL', 'GitHub Actions', 'Node.js'],
+      repo: 'https://github.com/oseeeb/n8n-dare'
+    },
+    {
+      id: 'service-soap', title: 'Passerelle SOAP → REST', type: 'backend', typeLabel: 'Backend',
+      year: '2023', images: 0, colors: ['#334155', '#1e293b'],
+      summary: 'Service qui consomme des API SOAP et les expose en API REST.',
+      desc: "Service Spring Boot qui consomme des API SOAP existantes et les expose sous forme d'API REST, pour les intégrer simplement à des applications modernes.",
+      services: 'Développement',
+      stack: ['Spring Boot', 'Java', 'SOAP', 'REST', 'Maven'],
+      repo: 'https://github.com/oseeeb/service-soap'
+    },
+
+    /* --- Réalisations pour des clients ------------------------------------ */
     {
       id: 'nc-engineering', title: 'NC Engineering', type: 'site', typeLabel: 'Site web',
       year: '2022', client: 'Cédric Nguelemo', images: 2,
@@ -33,7 +129,7 @@
       desc: "Application réalisée pour accompagner un étudiant allemand dans son Bachelor : elle importe des fichiers de résultats de tests au format .VTR et les présente sous forme de tableaux de bord lisibles.",
       services: 'Conception et développement',
       period: 'Septembre 2021 · 4 semaines',
-      url: 'https://github.com/oseeeb/testreport', linkLabel: 'Voir le code sur GitHub ↗'
+      repo: 'https://github.com/oseeeb/testreport'
     },
     {
       id: 'scalom-corporate', title: 'Scalom Corporate', type: 'site', typeLabel: 'Site web',
@@ -96,9 +192,14 @@
       return (
         '<li class="project reveal" data-type="' + p.type + '">' +
           '<button type="button" class="project__btn" data-index="' + i + '" aria-haspopup="dialog">' +
-            '<span class="project__media' + (p.contain ? ' project__media--contain' : '') + '">' +
-              '<img src="' + IMG(p, p.cover || 1) + '" alt="" loading="lazy" decoding="async">' +
-            '</span>' +
+            (p.images
+              ? '<span class="project__media' + (p.contain ? ' project__media--contain' : '') + '">' +
+                  '<img src="' + IMG(p, p.cover || 1) + '" alt="" loading="lazy" decoding="async">' +
+                '</span>'
+              : '<span class="project__media project__media--text" style="--c1:' + p.colors[0] + ';--c2:' + p.colors[1] + '">' +
+                  '<span class="project__cover-title">' + p.title + '</span>' +
+                  '<span class="project__cover-stack">' + (p.stack || []).slice(0, 3).join(' · ') + '</span>' +
+                '</span>') +
             '<span class="project__info">' +
               '<span class="project__top"><span>' + p.typeLabel + '</span><span>' + p.year + '</span></span>' +
               '<span class="project__title">' + p.title + '</span>' +
@@ -121,7 +222,7 @@
         b.setAttribute('aria-pressed', on);
       });
       document.querySelectorAll('.project').forEach(function (el) {
-        el.hidden = f !== 'all' && el.dataset.type !== f;
+        el.hidden = f !== 'all' && el.dataset.type.split(' ').indexOf(f) === -1;
       });
     });
   });
@@ -146,7 +247,7 @@
     $('#modal-title').textContent = p.title;
     $('.modal__desc').textContent = p.desc;
 
-    var facts = [['Client', p.client], ['Rôle', p.services], ['Période', p.period]];
+    var facts = [['Client', p.client], ['Rôle', p.services], ['Période', p.period], ['Statut', p.status]];
     $('.modal__facts').innerHTML = facts.filter(function (f) { return f[1]; }).map(function (f) {
       return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>';
     }).join('');
@@ -159,8 +260,15 @@
     link.hidden = !p.url;
     if (p.url) { link.href = p.url; link.textContent = p.linkLabel || 'Voir le site ↗'; }
 
+    var repo = $('.modal__repo');
+    repo.hidden = !p.repo;
+    if (p.repo) repo.href = p.repo;
+
+    var hasImages = p.images > 0;
+    modal.classList.toggle('modal--noimg', !hasImages);
+    $('.gallery').hidden = !hasImages;
     modal.querySelectorAll('.gallery__nav').forEach(function (b) { b.hidden = p.images < 2; });
-    showSlide(p.cover || 1);
+    if (hasImages) showSlide(p.cover || 1);
 
     if (typeof modal.showModal === 'function') modal.showModal();
     else modal.setAttribute('open', '');
