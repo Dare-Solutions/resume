@@ -391,5 +391,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .modal--noimg { width: min(100% - 32px, 620px); }
 .modal--noimg .modal__inner { grid-template-columns: 1fr; }
 
-/* 7 cartes de compétences : la dernière prend toute la largeur */
-@media (min-width: 961px) { .skills .skill:last-child { grid-column: 1 / -1; } }
+
+
+.tag--award { background: color-mix(in srgb, #d97706 16%, transparent); color: #b45309; }
+:root[data-theme="dark"] .tag--award { color: #fbbf24; }
