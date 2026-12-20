@@ -30,7 +30,7 @@
     },
     {
       id: 'eventmaster', title: 'EventMaster', type: 'app mobile backend', typeLabel: 'Application web & mobile',
-      year: '2026', images: 0, colors: ['#4f46e5', '#7c3aed'],
+      year: '2026', images: 3, cover: 2,
       summary: 'Événements et invitations : RSVP, QR code par invité et contrôle des entrées.',
       desc: "Gestion d'événements et d'invitations : création d'événements, invitations par e-mail ou par lien, QR code par invité, suivi des réponses et contrôle des entrées par scan depuis l'application mobile. L'APK Android est construit par GitHub Actions.",
       services: 'Architecture, backend, mobile, DevOps',
@@ -57,7 +57,7 @@
     },
     {
       id: 'huru', title: 'Huru', type: 'mobile brand', typeLabel: 'Application mobile',
-      year: '2026', images: 3,
+      year: '2026', images: 4,
       summary: 'Suivi des jours sans rechute, avec des données chiffrées sur le téléphone.',
       desc: "Application mobile d'aide contre l'addiction : on se fixe un objectif en jours et on valide chaque journée tenue. Les données restent sur le téléphone, dans une base chiffrée. J'ai aussi réalisé l'identité visuelle, les maquettes et le cahier des charges produit.",
       services: 'Produit, design, développement',
@@ -71,18 +71,16 @@
       desc: "Application Android et iOS qui affiche en direct la consommation de données du téléphone, par canal et par application. Rien n'est envoyé : l'application ne demande même pas l'accès à Internet. Chaque push construit un AAB signé et le publie sur la piste de test Google Play.",
       services: 'Conception et développement',
       status: 'En test sur Google Play',
-      stack: ['Flutter', 'Kotlin', 'Swift', 'GitHub Actions'],
-      repo: 'https://github.com/Dare-Solutions/data-control'
+      stack: ['Flutter', 'Kotlin', 'Swift', 'GitHub Actions']
     },
     {
       id: 'raven', title: 'Raven', type: 'mobile', typeLabel: 'Navigateur Windows & Android',
-      year: '2026', images: 1,
+      year: '2026', images: 3,
       summary: 'Navigateur privé avec proxy intégré et bloqueur de publicités.',
       desc: "Navigateur rapide et privé pour Windows et Android : proxy intégré (HTTP, SOCKS) avec sélection automatique du serveur le plus rapide, bloqueur de publicités et de traqueurs, navigation privée. Les installeurs sont produits automatiquement par GitHub Actions.",
       services: 'Conception et développement',
       status: 'En développement',
-      stack: ['Electron', 'TypeScript', 'React', 'Kotlin', 'GitHub Actions'],
-      repo: 'https://github.com/oseeeb/raven'
+      stack: ['Electron', 'TypeScript', 'React', 'Kotlin', 'GitHub Actions']
     },
     {
       id: 'n8n', title: 'Automatisations n8n', type: 'backend', typeLabel: 'Backend & DevOps',
@@ -90,8 +88,7 @@
       summary: 'Moteur de workflows n8n sur k3s, avec des workflows versionnés et déployés en CI.',
       desc: "Instance n8n déployée sur le cluster Kubernetes, à côté des autres services. Les workflows sont des fichiers JSON versionnés dans Git, validés puis déployés par GitHub Actions, par exemple pour publier automatiquement les annonces de KToon sur les réseaux sociaux.",
       services: 'Infrastructure et automatisation',
-      stack: ['n8n', 'Kubernetes (k3s)', 'PostgreSQL', 'GitHub Actions', 'Node.js'],
-      repo: 'https://github.com/oseeeb/n8n-dare'
+      stack: ['n8n', 'Kubernetes (k3s)', 'PostgreSQL', 'GitHub Actions', 'Node.js']
     },
     {
       id: 'service-soap', title: 'Passerelle SOAP → REST', type: 'backend', typeLabel: 'Backend',
@@ -99,8 +96,7 @@
       summary: 'Service qui consomme des API SOAP et les expose en API REST.',
       desc: "Service Spring Boot qui consomme des API SOAP existantes et les expose sous forme d'API REST, pour les intégrer simplement à des applications modernes.",
       services: 'Développement',
-      stack: ['Spring Boot', 'Java', 'SOAP', 'REST', 'Maven'],
-      repo: 'https://github.com/oseeeb/service-soap'
+      stack: ['Spring Boot', 'Java', 'SOAP', 'REST', 'Maven']
     },
 
     /* --- Réalisations pour des clients ------------------------------------ */
@@ -128,8 +124,7 @@
       summary: 'Visualisation de résultats de tests à partir de fichiers .VTR.',
       desc: "Application réalisée pour accompagner un étudiant allemand dans son Bachelor : elle importe des fichiers de résultats de tests au format .VTR et les présente sous forme de tableaux de bord lisibles.",
       services: 'Conception et développement',
-      period: 'Septembre 2021 · 4 semaines',
-      repo: 'https://github.com/oseeeb/testreport'
+      period: 'Septembre 2021 · 4 semaines'
     },
     {
       id: 'scalom-corporate', title: 'Scalom Corporate', type: 'site', typeLabel: 'Site web',
@@ -259,10 +254,6 @@
     var link = $('.modal__link');
     link.hidden = !p.url;
     if (p.url) { link.href = p.url; link.textContent = p.linkLabel || 'Voir le site ↗'; }
-
-    var repo = $('.modal__repo');
-    repo.hidden = !p.repo;
-    if (p.repo) repo.href = p.repo;
 
     var hasImages = p.images > 0;
     modal.classList.toggle('modal--noimg', !hasImages);
