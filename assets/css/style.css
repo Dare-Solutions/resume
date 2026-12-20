@@ -370,3 +370,26 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 /* Ajustements */
 .nav__inner > nav { margin-left: auto; }
 @media (max-width: 480px) { .copy { display: none; } }
+
+/* Couverture typographique (projets sans capture) */
+.project__media--text {
+  display: grid; align-content: end; gap: 6px; padding: 24px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(255 255 255 / .18), transparent 55%),
+    linear-gradient(135deg, var(--c1), var(--c2));
+  color: #fff;
+}
+.project__cover-title { font: 400 clamp(30px, 3vw, 40px)/1 var(--serif); letter-spacing: -.02em; transition: transform .6s var(--ease); }
+.project__cover-stack { font-size: 13px; font-weight: 500; opacity: .85; }
+.project__btn:hover .project__cover-title { transform: translateY(-3px); }
+
+/* Fiche projet : actions et variante sans images */
+.modal__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.modal__actions .modal__link { margin-top: 0; }
+.modal__repo[hidden] { display: none; }
+.gallery[hidden] { display: none; }
+.modal--noimg { width: min(100% - 32px, 620px); }
+.modal--noimg .modal__inner { grid-template-columns: 1fr; }
+
+/* 7 cartes de compétences : la dernière prend toute la largeur */
+@media (min-width: 961px) { .skills .skill:last-child { grid-column: 1 / -1; } }
