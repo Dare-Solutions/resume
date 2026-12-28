@@ -1,4 +1,4 @@
-# Pipeline du site osee.dev, déployé sur le cluster k3s (calque de oseeeb/passerelle-callback-dare/.github/workflows/cicd.yml).
+# Pipeline du site web.osee.dev, déployé sur le cluster k3s (calque de oseeeb/passerelle-callback-dare/.github/workflows/cicd.yml).
 #
 #   PR / push ─► ci (contrôle des pages, construction de l'image, test du conteneur en lecture seule)
 #                   │ (main seulement)
@@ -29,7 +29,7 @@ env:
   # GHCR exige des minuscules (organisation Dare-Solutions).
   IMAGE: ghcr.io/dare-solutions/osee-site
   NAMESPACE: osee-site
-  SITE_URL: https://osee.dev
+  SITE_URL: https://web.osee.dev
 
 concurrency:
   group: cicd-${{ github.ref }}

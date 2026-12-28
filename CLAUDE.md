@@ -1,7 +1,7 @@
-# CLAUDE.md — CV et site osee.dev
+# CLAUDE.md — CV et site web.osee.dev
 
 Site statique (HTML, CSS, JavaScript natif) : CV, section « Société », politique de confidentialité des outils de
-la société (`privacy/`). Servi sur https://osee.dev par le cluster k3s (voir `README.md`), et sur GitHub Pages.
+la société (`privacy/`). Servi sur https://web.osee.dev par le cluster k3s (voir `README.md`), et sur GitHub Pages.
 
 - La CSP de `nginx.conf` n'autorise que le site, les polices Google et les scripts/styles en ligne. Toute nouvelle
   ressource externe (script, image, iframe, API) doit y être ajoutée, sinon elle est bloquée en production.

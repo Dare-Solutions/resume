@@ -1,12 +1,12 @@
-# Application osee-site : site https://osee.dev (CV, section Societe et
-# politique de confidentialite des outils, osee.dev/privacy/, exigee par
+# Application osee-site : site https://web.osee.dev (CV, section Societe et
+# politique de confidentialite des outils, web.osee.dev/privacy/, exigee par
 # Meta, TikTok et X pour les applications developpeur de la societe),
 # depot github.com/Dare-Solutions/resume.
 # Etat : A DEPLOYER (prepare le 2026-12-28, image testee hors cluster).
 #
 # Contenu : Namespace osee-site, Deployment site (nginx non root, port 8080,
-# systeme de fichiers en lecture seule), Service site, Ingress osee.dev et
-# www.osee.dev (redirige vers osee.dev) en HTTPS. .dev impose HTTPS (HSTS
+# systeme de fichiers en lecture seule), Service site, Ingress web.osee.dev
+# en HTTPS. La racine osee.dev reste a l'Ingress du cluster. .dev impose HTTPS (HSTS
 # precharge dans les navigateurs) : le certificat est indispensable.
 # DNS chez Cloudflare (proxy actif sur osee.dev et *.osee.dev) : le
 # certificat est obtenu par validation DNS-01 via l'API Cloudflare
@@ -17,7 +17,7 @@
 # Image : ghcr.io/dare-solutions/osee-site, construite et deployee par GitHub Actions
 # (compte github-deployer de apps/osee-site-cicd.yaml ; secret ghcr-pull du
 # ServiceAccount default, copie de celui de ktoon). Tag main + Always.
-# DNS : A osee.dev -> 167.86.124.136 et *.osee.dev (couvre www), chez Cloudflare.
+# DNS : web.osee.dev couvert par *.osee.dev (Cloudflare, proxy) : aucun enregistrement a ajouter.
 #
 # Copie de reference dans deploy/k3s/ du depot ; le fichier du master fait foi.
 #   kubectl apply --dry-run=server -f apps/osee-site.yaml
@@ -94,16 +94,14 @@ metadata:
   namespace: osee-site
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-cloudflare
-    # www.osee.dev -> https://osee.dev (le certificat couvre les deux noms).
-    nginx.ingress.kubernetes.io/from-to-www-redirect: "true"
     nginx.ingress.kubernetes.io/proxy-body-size: "1m"
 spec:
   ingressClassName: nginx
   tls:
-    - hosts: [osee.dev, www.osee.dev]
-      secretName: osee-dev-tls
+    - hosts: [web.osee.dev]
+      secretName: web-osee-dev-tls
   rules:
-    - host: osee.dev
+    - host: web.osee.dev
       http:
         paths:
           - path: /

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Mise en place du site osee.dev sur le cluster k3s (master mail.osee-dev.cm), étapes idempotentes.
+# Mise en place du site web.osee.dev sur le cluster k3s (master mail.osee-dev.cm), étapes idempotentes.
 # À lancer sur le master, depuis un clone de ce dépôt (ex. /root/projects/osee-site), APRÈS un
 # premier passage du pipeline sur main (l'image ghcr.io/dare-solutions/osee-site:main doit exister) :
 #
 #   CLOUDFLARE_API_TOKEN=<jeton Cloudflare, Zone.DNS:Edit sur osee.dev> GH_TOKEN=<PAT du dépôt, Secrets: write> \
 #     scripts/master-bootstrap.sh [all|check|issuer|secrets|deploy|cert|cicd]
 #
-#   check    DNS de osee.dev et www.osee.dev, Ingress existant sur osee.dev, secret ghcr-pull de ktoon
+#   check    DNS de web.osee.dev, Ingress existant sur ce nom, secret ghcr-pull de ktoon
 #   issuer   ClusterIssuer letsencrypt-cloudflare (validation DNS-01 par l'API Cloudflare) et son jeton
 #   secrets  namespace osee-site, secret ghcr-pull copié de ktoon, attaché au ServiceAccount default
 #   deploy   manifestes copiés dans platform-k3s/apps (sans écraser une version modifiée), apply, rollout
@@ -17,7 +17,7 @@ set -euo pipefail
 
 REPO="Dare-Solutions/resume"
 NS="osee-site"
-HOSTS=(osee.dev www.osee.dev)
+HOSTS=(web.osee.dev)
 PLATFORM="${PLATFORM:-/root/projects/platform-k3s}"
 APPS="$PLATFORM/apps"
 API_SERVER="${API_SERVER:-https://167.86.124.136:6443}"
@@ -38,8 +38,8 @@ step_check() {
     [ -n "$ip" ] || { echo "   $h ne résout pas"; exit 1; }
   done
   if kubectl get ingress -A -o jsonpath='{range .items[*]}{.metadata.namespace}/{.metadata.name} {.spec.rules[*].host}{"\n"}{end}' \
-      | awk '{for(i=2;i<=NF;i++) if($i=="osee.dev"||$i=="www.osee.dev") print $1}' | grep -v '^osee-site/' ; then
-    echo "   un autre Ingress sert déjà osee.dev (ci-dessus) : le retirer ou l'adapter avant l'étape deploy"; exit 1
+      | awk '{for(i=2;i<=NF;i++) if($i=="web.osee.dev") print $1}' | grep -v '^osee-site/' ; then
+    echo "   un autre Ingress sert déjà web.osee.dev (ci-dessus) : le retirer ou l'adapter avant l'étape deploy"; exit 1
   fi
   kubectl -n ktoon get secret ghcr-pull >/dev/null || { echo "   secret ghcr-pull absent du namespace ktoon"; exit 1; }
   echo "   ok"
@@ -93,10 +93,10 @@ step_deploy() {
 }
 
 step_cert() {
-  say "cert : certificat osee-dev-tls"
-  kubectl -n "$NS" wait certificate osee-dev-tls --for=condition=Ready --timeout=300s \
-    || { echo "   certificat pas prêt : kubectl -n $NS describe certificate osee-dev-tls"; exit 1; }
-  for u in https://osee.dev/ https://osee.dev/privacy/ https://www.osee.dev/; do
+  say "cert : certificat web-osee-dev-tls"
+  kubectl -n "$NS" wait certificate web-osee-dev-tls --for=condition=Ready --timeout=300s \
+    || { echo "   certificat pas prêt : kubectl -n $NS describe certificate web-osee-dev-tls"; exit 1; }
+  for u in https://web.osee.dev/ https://web.osee.dev/privacy/; do
     printf '   %-28s -> %s\n' "$u" "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 15 "$u" || true)"
   done
 }
@@ -150,4 +150,4 @@ case "$STEP" in
   *) echo "étape inconnue : $STEP"; exit 1 ;;
 esac
 echo
-echo "Terminé. https://osee.dev  ·  https://osee.dev/privacy/"
+echo "Terminé. https://web.osee.dev  ·  https://web.osee.dev/privacy/"

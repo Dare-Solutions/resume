@@ -1,4 +1,4 @@
-# apps/osee-site-cicd.yaml - identite du pipeline GitHub Actions du site osee.dev
+# apps/osee-site-cicd.yaml - identite du pipeline GitHub Actions du site web.osee.dev
 # (calque de apps/pawapay-router-cicd.yaml). Droits limites au namespace
 # osee-site : changer l image du Deployment, suivre et annuler un rollout.
 # Ni secrets, ni autres namespaces. Kubeconfig restreint pose dans le secret

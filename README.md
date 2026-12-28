@@ -23,9 +23,9 @@ python3 -m http.server 8000
 
 Puis ouvrir http://localhost:8000.
 
-## Domaine osee.dev et page de confidentialité
+## Site web.osee.dev et page de confidentialité
 
-Le site est servi sur **https://osee.dev** par le cluster k3s (comme les applications de la société), et reste
+Le site est servi sur **https://web.osee.dev** par le cluster k3s (comme les applications de la société), et reste
 publié en parallèle sur GitHub Pages (`dare-solutions.github.io/resume/`). osee.dev est aussi le domaine de la
 société qui édite mes applications : section « Société » de `index.html`, et **`privacy/index.html`**, la politique
 de confidentialité des outils de la société (FR + EN), déclarée à Meta, TikTok et X pour leurs applications
@@ -42,7 +42,7 @@ les plateformes : ne pas les renommer.
 | Fichier | Rôle |
 |---|---|
 | `Dockerfile`, `nginx.conf`, `404.html` | nginx non root (port 8080), système de fichiers en lecture seule, en-têtes de sécurité (CSP adaptée : polices Google, script de thème en ligne), `/healthz` |
-| `deploy/k3s/osee-site.yaml` | Namespace `osee-site`, Deployment, Service, Ingress `osee.dev` + `www.osee.dev` (copie de `platform-k3s/apps/osee-site.yaml`) |
+| `deploy/k3s/osee-site.yaml` | Namespace `osee-site`, Deployment, Service, Ingress `web.osee.dev` (copie de `platform-k3s/apps/osee-site.yaml`) |
 | `deploy/k3s/osee-site-cicd.yaml` | compte `github-deployer` limité au namespace |
 | `deploy/k3s/letsencrypt-cloudflare.yaml` | émetteur Let's Encrypt par DNS-01 via l'API Cloudflare (à installer dans `platform-k3s/tls/`) |
 | `.github/workflows/cicd.yml` | contrôle des pages, test du conteneur, image `ghcr.io/dare-solutions/osee-site`, déploiement, smoke test HTTPS |
@@ -50,7 +50,8 @@ les plateformes : ne pas les renommer.
 
 Merge sur `main` : l'image est construite, publiée et déployée.
 
-**DNS (Cloudflare)** : `A osee.dev → 167.86.124.136` et `*.osee.dev` (couvre `www`), proxy actif. Le certificat
+**DNS (Cloudflare)** : `web.osee.dev` est couvert par `*.osee.dev` (proxy actif), rien à ajouter ; la racine
+`osee.dev` reste à l'Ingress du cluster. Le certificat
 est obtenu par **validation DNS-01** (API Cloudflare), indépendante du proxy ; régler le mode SSL de Cloudflare
 sur **Full (strict)** une fois le certificat émis.
 
@@ -65,7 +66,7 @@ sur **Full (strict)** une fois le certificat émis.
    (étapes : `check`, `issuer`, `secrets`, `deploy`, `cert`, `cicd`). Le secret de pull `ghcr-pull` est copié de
    `ktoon` (PAT classique `read:packages` ; il doit avoir accès aux paquets de l'organisation Dare-Solutions,
    sinon rendre le paquet `osee-site` public, le site l'étant déjà).
-4. Vérifier `https://osee.dev/privacy/` et la redirection de `https://www.osee.dev/`.
+4. Vérifier `https://web.osee.dev/privacy/`.
 
 ```bash
 kubectl -n osee-site get pods,certificate
