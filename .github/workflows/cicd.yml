@@ -1,0 +1,140 @@
+# Pipeline du site osee.dev, déployé sur le cluster k3s (calque de oseeeb/passerelle-callback-dare/.github/workflows/cicd.yml).
+#
+#   PR / push ─► ci (contrôle des pages, construction de l'image, test du conteneur en lecture seule)
+#                   │ (main seulement)
+#                   ▼
+#                build (push ghcr.io/<owner>/osee-site:sha-xxxxxxx et :main)
+#                   │
+#                   ▼
+#                deploy (kubectl set image + rollout + retour arrière auto + smoke test HTTPS)
+#
+# Secret GitHub requis pour le déploiement : KUBECONFIG_B64 (scripts/master-bootstrap.sh, étape cicd).
+# Tant qu'il est absent, le job deploy s'arrête avec un avertissement : l'image est quand même publiée.
+name: CI/CD
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Tag d'image à déployer (ex. sha-1a2b3c4). Vide = redéployer le dernier main."
+        required: false
+        default: ""
+
+env:
+  REGISTRY: ghcr.io
+  # GHCR exige des minuscules (organisation Dare-Solutions).
+  IMAGE: ghcr.io/dare-solutions/osee-site
+  NAMESPACE: osee-site
+  SITE_URL: https://osee.dev
+
+concurrency:
+  group: cicd-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pages present and well-formed
+        run: |
+          for f in index.html privacy/index.html 404.html; do
+            [ -f "$f" ] || { echo "::error::$f manquant"; exit 1; }
+            python3 -c "import html.parser,sys; html.parser.HTMLParser().feed(open(sys.argv[1]).read())" "$f"
+          done
+          grep -q 'id="data-deletion"' privacy/index.html || { echo "::error::ancre #data-deletion absente (exigée par Meta)"; exit 1; }
+      - name: Placeholders left (warning only)
+        run: |
+          n=$(grep -o 'class="todo"' index.html privacy/index.html | wc -l)
+          [ "$n" = "0" ] || echo "::warning::$n champ(s) encore à compléter (classe todo)"
+      - name: Build and test the container read-only
+        run: |
+          docker build -t site:ci .
+          docker run -d --name site --read-only --tmpfs /tmp --user 101 --cap-drop ALL -p 8080:8080 site:ci
+          sleep 2
+          for p in /healthz / /privacy/; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080$p"); echo "$p -> $code"
+            [ "$code" = "200" ] || { docker logs site; exit 1; }
+          done
+          [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/nope)" = "404" ]
+          curl -sI http://localhost:8080/ | grep -qi '^content-security-policy:'
+
+  build:
+    needs: ci
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with: { registry: "${{ env.REGISTRY }}", username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: docker/metadata-action@v5
+        id: meta
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=sha,prefix=sha-
+            type=raw,value=main
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+
+  deploy:
+    needs: build
+    if: >-
+      always() && github.ref == 'refs/heads/main'
+      && (github.event_name == 'workflow_dispatch' || needs.build.result == 'success')
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ env.SITE_URL }}
+    permissions: { contents: read, packages: read }
+    env:
+      KUBECONFIG_B64: ${{ secrets.KUBECONFIG_B64 }}
+    steps:
+      - name: Configure kubectl
+        id: kube
+        run: |
+          if [ -z "$KUBECONFIG_B64" ]; then
+            echo "::warning::Secret KUBECONFIG_B64 absent : image publiée, déploiement ignoré (scripts/master-bootstrap.sh, étape cicd)."
+            echo "ready=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          mkdir -p ~/.kube && echo "$KUBECONFIG_B64" | base64 -d > ~/.kube/config && chmod 600 ~/.kube/config
+          kubectl -n "$NAMESPACE" get deploy
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: Resolve image tag
+        id: tag
+        if: steps.kube.outputs.ready == 'true'
+        run: |
+          if [ -n "${{ github.event.inputs.image_tag }}" ]; then tag="${{ github.event.inputs.image_tag }}"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then tag=main
+          else tag="sha-$(echo ${{ github.sha }} | cut -c1-7)"; fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"; echo "Image tag: $tag"
+      - name: Deploy
+        if: steps.kube.outputs.ready == 'true'
+        run: |
+          kubectl -n "$NAMESPACE" set image deploy/site site="$IMAGE:${{ steps.tag.outputs.tag }}"
+          kubectl -n "$NAMESPACE" rollout status deploy/site --timeout=180s || {
+            echo "::error::rollout en échec : retour à la version précédente"
+            kubectl -n "$NAMESPACE" rollout undo deploy/site; exit 1; }
+      - name: Smoke test
+        if: steps.kube.outputs.ready == 'true'
+        run: |
+          for i in $(seq 1 12); do
+            home=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$SITE_URL/" || true)
+            privacy=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$SITE_URL/privacy/" || true)
+            echo "/ -> $home ; /privacy/ -> $privacy"
+            [ "$home" = "200" ] && [ "$privacy" = "200" ] && exit 0
+            sleep 10
+          done
+          echo "::error::Smoke test en échec"; exit 1

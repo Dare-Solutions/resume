@@ -1,0 +1,112 @@
+# Application osee-site : site https://osee.dev (CV, section Societe et
+# politique de confidentialite des outils, osee.dev/privacy/, exigee par
+# Meta, TikTok et X pour les applications developpeur de la societe),
+# depot github.com/Dare-Solutions/resume.
+# Etat : A DEPLOYER (prepare le 2026-12-28, image testee hors cluster).
+#
+# Contenu : Namespace osee-site, Deployment site (nginx non root, port 8080,
+# systeme de fichiers en lecture seule), Service site, Ingress osee.dev et
+# www.osee.dev (redirige vers osee.dev) en HTTPS. .dev impose HTTPS (HSTS
+# precharge dans les navigateurs) : le certificat est indispensable.
+# DNS chez Cloudflare (proxy actif sur osee.dev et *.osee.dev) : le
+# certificat est obtenu par validation DNS-01 via l'API Cloudflare
+# (ClusterIssuer letsencrypt-cloudflare, tls/letsencrypt-cloudflare.yaml de
+# platform-k3s), independante du proxy. Mode SSL Cloudflare : Full (strict).
+#
+# Dependances plateforme : aucune (ni Postgres, ni Redis, ni MinIO).
+# Image : ghcr.io/dare-solutions/osee-site, construite et deployee par GitHub Actions
+# (compte github-deployer de apps/osee-site-cicd.yaml ; secret ghcr-pull du
+# ServiceAccount default, copie de celui de ktoon). Tag main + Always.
+# DNS : A osee.dev -> 167.86.124.136 et *.osee.dev (couvre www), chez Cloudflare.
+#
+# Copie de reference dans deploy/k3s/ du depot ; le fichier du master fait foi.
+#   kubectl apply --dry-run=server -f apps/osee-site.yaml
+#   kubectl apply -f apps/osee-site.yaml
+#   kubectl -n osee-site rollout status deploy/site
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: osee-site
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: site
+  namespace: osee-site
+  labels: {app: site}
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels: {app: site}
+  template:
+    metadata:
+      labels: {app: site}
+    spec:
+      nodeSelector: {kubernetes.io/hostname: mail.osee-dev.cm}
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: site
+          image: ghcr.io/dare-solutions/osee-site:main
+          imagePullPolicy: Always
+          ports:
+            - {name: http, containerPort: 8080}
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits:   {cpu: 200m, memory: 64Mi}
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 20
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: tmp
+          emptyDir: {sizeLimit: 32Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: site
+  namespace: osee-site
+spec:
+  type: ClusterIP
+  selector: {app: site}
+  ports:
+    - {name: http, port: 80, targetPort: http}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: site
+  namespace: osee-site
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-cloudflare
+    # www.osee.dev -> https://osee.dev (le certificat couvre les deux noms).
+    nginx.ingress.kubernetes.io/from-to-www-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "1m"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: [osee.dev, www.osee.dev]
+      secretName: osee-dev-tls
+  rules:
+    - host: osee.dev
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: site, port: {name: http}}
