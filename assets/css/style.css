@@ -395,3 +395,6 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 
 .tag--award { background: color-mix(in srgb, #d97706 16%, transparent); color: #b45309; }
 :root[data-theme="dark"] .tag--award { color: #fbbf24; }
+
+/* Champ à compléter avant publication (raison sociale, RCCM…) : à retirer une fois rempli. */
+.todo { background: #fff4d6; color: #7a5300; padding: 0 4px; border-radius: 3px; font-weight: 600; }
