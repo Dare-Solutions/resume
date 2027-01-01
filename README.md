@@ -7,6 +7,8 @@ Site statique (HTML, CSS, JavaScript natif, sans dépendance) publié avec GitHu
 - `index.html` : tout le contenu du CV (profil, parcours, compétences, contact)
 - `assets/css/style.css` : styles, thème clair/sombre, impression
 - `assets/js/main.js` : liste des projets, filtres, galerie, thème
+- `assets/js/scenes.js` : scènes 3D three.js (objets du héros, vitrine des projets), matériaux PBR ; repli sans 3D si WebGL est absent, mouvement réduit respecté
+- `assets/vendor/three/` : bundle three.js local (pas de CDN, la CSP n'autorise que le site) et sa procédure de régénération
 - `assets/img/` : photo et captures des projets (WebP)
 - `file/CV-EBOUA_IT_DEVELOPER.pdf` : CV téléchargeable
 
@@ -14,6 +16,7 @@ Site statique (HTML, CSS, JavaScript natif, sans dépendance) publié avec GitHu
 
 1. Déposer les captures dans `assets/img/projects/<id>/1.webp`, `2.webp`, …
 2. Ajouter une entrée dans le tableau `PROJECTS` en haut de `assets/js/main.js`.
+   Le projet apparaît aussi dans la vitrine 3D (capture `cover`, ou couverture typographique avec `colors`).
 
 ## Tester en local
 
