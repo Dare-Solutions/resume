@@ -505,3 +505,9 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 @media (prefers-reduced-motion: reduce) {
   .marquee__track { animation: none; }
 }
+
+/* Garde-fous : le contenu s'affiche même si le JavaScript est retardé (animation de secours),
+   et rien ne peut créer de défilement horizontal. */
+html, body { overflow-x: clip; }
+.js .reveal:not(.is-visible) { animation: reveal-fallback .6s var(--ease) 2.5s forwards; }
+@keyframes reveal-fallback { to { opacity: 1; transform: none; } }
