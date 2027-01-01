@@ -14,10 +14,15 @@ function webglAvailable() {
 if (!webglAvailable()) {
   root.classList.add('no-webgl');
 } else {
-  import('../vendor/three/three.custom.min.js')
-    .then((THREE) => {
-      heroScene(THREE);
-      projectStage(THREE);
+  // La 3D démarre une fois la page affichée et le navigateur au repos : elle ne doit jamais retarder le CV.
+  const idle = () => new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 2000 }) : setTimeout(r, 300)));
+  const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise((r) => window.addEventListener('load', r, { once: true }));
+  loaded.then(idle)
+    .then(() => import('../vendor/three/three.custom.min.js'))
+    .then(async (THREE) => {
+      await heroScene(THREE);
+      await idle();
+      await projectStage(THREE);
     })
     .catch((err) => {
       root.classList.add('no-webgl');
@@ -29,28 +34,45 @@ if (!webglAvailable()) {
 
 function createRenderer(T, canvas) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1;
   renderer.outputColorSpace = T.SRGBColorSpace;
   const scene = new T.Scene();
   // Éclairage basé sur l'image : une pièce studio préfiltrée (PMREM) sert de reflets à tous les matériaux PBR.
+  // Contexte WebGL perdu (pilote graphique en difficulté) : on retire la 3D, le contenu reste.
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); canvas.style.display = 'none'; });
   const pmrem = new T.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new T.RoomEnvironment(), 0.04).texture;
   pmrem.dispose();
   return { renderer, scene };
 }
 
+/* Compile les shaders sans bloquer la page quand le navigateur le permet (KHR_parallel_shader_compile). */
+async function precompile(renderer, scene, camera) {
+  try {
+    if (renderer.compileAsync && renderer.extensions.has('KHR_parallel_shader_compile')) await renderer.compileAsync(scene, camera);
+  } catch (e) { /* le premier rendu compilera */ }
+}
+
 /* Boucle d'animation qui ne tourne que si l'élément est visible et l'onglet actif.
-   En mouvement réduit, une seule image est rendue à chaque changement (kick). */
+   En mouvement réduit, ou si la machine est trop lente (images > 45 ms en moyenne),
+   une seule image est rendue à chaque changement (kick). */
 function createLoop(el, frame) {
-  let visible = false, raf = 0, last = 0;
+  let visible = false, raf = 0, last = 0, still = reduce, n = 0, sum = 0;
   const tick = (t) => {
     raf = 0;
-    const dt = last ? Math.min((t - last) / 1000, 0.05) : 0.016;
+    const raw = last ? (t - last) / 1000 : 0.016;
+    const dt = Math.min(raw, 0.05);
     last = t;
+    const t0 = performance.now();
     frame(dt, t / 1000);
-    if (visible && !document.hidden && !reduce) raf = requestAnimationFrame(tick);
+    if (!still && n < 90) {
+      n++;
+      if (n > 10) sum += Math.max(raw * 1000, performance.now() - t0);
+      if (n === 90 && sum / 80 > 45) still = true;
+    }
+    if (visible && !document.hidden && !still) raf = requestAnimationFrame(tick);
   };
   const kick = () => { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }, { rootMargin: '100px' }).observe(el);
@@ -68,12 +90,13 @@ const damp = (a, b, lambda, dt) => lerp(a, b, 1 - Math.exp(-lambda * dt));
 
 /* Héros : sculptures flottantes en métal, verre et laque ------------------- */
 
-function heroScene(T) {
+async function heroScene(T) {
   const canvas = document.querySelector('.hero__canvas');
   if (!canvas) return;
   const hero = canvas.parentElement;
   const { renderer, scene } = createRenderer(T, canvas);
   const camera = new T.PerspectiveCamera(30, 1, 0.1, 100);
+  let kick = () => {};
   camera.position.set(0, 0, 14);
 
   const key = new T.DirectionalLight(0xffffff, 1.6);
@@ -81,16 +104,14 @@ function heroScene(T) {
   scene.add(key);
 
   const M = {
-    chrome: new T.MeshPhysicalMaterial({ color: 0xf4f4f6, metalness: 1, roughness: 0.08 }),
-    gold: new T.MeshPhysicalMaterial({ color: 0xe0ad62, metalness: 1, roughness: 0.28 }),
-    brushed: new T.MeshPhysicalMaterial({ color: 0xb9bec8, metalness: 1, roughness: 0.42, anisotropy: 0.8 }),
+    chrome: new T.MeshStandardMaterial({ color: 0xf4f4f6, metalness: 1, roughness: 0.08 }),
+    gold: new T.MeshStandardMaterial({ color: 0xe0ad62, metalness: 1, roughness: 0.28 }),
+    brushed: new T.MeshStandardMaterial({ color: 0xb9bec8, metalness: 1, roughness: 0.38 }),
     accent: new T.MeshPhysicalMaterial({ color: 0x3b5bfd, metalness: 0, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.05 }),
     ink: new T.MeshPhysicalMaterial({ color: 0x15171c, metalness: 0.3, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.03 }),
-    // Perle irisée : vernis + film mince (iridescence) ; pas de transmission, qui rend mal sur fond transparent.
-    pearl: new T.MeshPhysicalMaterial({
-      color: 0xf3f1ee, metalness: 0, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.02,
-      iridescence: 1, iridescenceIOR: 1.8, iridescenceThicknessMinimum: 250, iridescenceThicknessMaximum: 900, sheen: 0.6, sheenColor: 0xbfd0ff,
-    }),
+    // Perle : laque nacrée sous vernis. Irisation, sheen et anisotropie sont écartés : leurs shaders
+    // se compilent très lentement sous Windows (Direct3D) et pouvaient figer la page.
+    pearl: new T.MeshPhysicalMaterial({ color: 0xeef0f6, metalness: 0, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.03 }),
   };
 
   // Position normalisée (-1…1 sur la largeur et la hauteur visibles), profondeur, échelle, vitesses.
@@ -144,7 +165,8 @@ function heroScene(T) {
     pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
   }, { passive: true });
 
-  const kick = createLoop(hero, (dt, t) => {
+  await precompile(renderer, scene, camera);
+  kick = createLoop(hero, (dt, t) => {
     pointer.x = damp(pointer.x, pointer.tx, 3, dt);
     pointer.y = damp(pointer.y, pointer.ty, 3, dt);
     const scroll = Math.min(window.scrollY / Math.max(hero.clientHeight, 1), 1.2);
@@ -173,7 +195,7 @@ function heroScene(T) {
 
 /* Vitrine des projets : écrans en métal et verre sur un plateau ------------ */
 
-function projectStage(T) {
+async function projectStage(T) {
   const stage = document.getElementById('stage');
   const data = window.CV && window.CV.projects;
   if (!stage || !data) return;
@@ -181,6 +203,7 @@ function projectStage(T) {
   const { renderer, scene } = createRenderer(T, canvas);
   renderer.toneMappingExposure = 1.05;
   const camera = new T.PerspectiveCamera(28, 1, 0.1, 100);
+  let kick = () => {};
   const lookY = { value: -0.18 };
 
   const key = new T.DirectionalLight(0xffffff, 1.2);
@@ -477,7 +500,8 @@ function projectStage(T) {
   let inView = false;
   new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: 0.4 }).observe(stage);
 
-  const kick = createLoop(stage, (dt, t) => {
+  await precompile(renderer, scene, camera);
+  kick = createLoop(stage, (dt, t) => {
     pos = reduce ? target : damp(pos, target, 6, dt);
     pointer.x = damp(pointer.x, pointer.tx, 4, dt);
     pointer.y = damp(pointer.y, pointer.ty, 4, dt);
