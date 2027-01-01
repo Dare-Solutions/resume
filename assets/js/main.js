@@ -181,6 +181,8 @@
   ];
 
   var IMG = function (p, n) { return 'assets/img/projects/' + p.id + '/' + n + '.webp'; };
+  // Partagé avec la vitrine 3D (assets/js/scenes.js).
+  window.CV = { projects: PROJECTS, img: IMG };
 
   /* Rendu des cartes ---------------------------------------------------- */
   var list = document.getElementById('projects');
@@ -329,7 +331,7 @@
         });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['experience', 'competences', 'projets', 'contact'].forEach(function (id) {
+    ['experience', 'competences', 'projets', 'societe', 'contact'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) spy.observe(el);
     });

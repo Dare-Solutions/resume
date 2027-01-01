@@ -71,46 +71,63 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
-    <section class="hero wrap">
-      <div class="hero__text reveal">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Ingénieur senior intégration logicielle · Afriland First Bank</p>
-        <h1>Osée <em>Eboua Epane</em></h1>
-        <p class="hero__lead">
-          Chef de projet IT et transformation digitale, <strong>Certified Scrum Master</strong>.
-          Je pilote des projets d'intégration logicielle, de digitalisation et d'automatisation en environnement bancaire,
-          du cadrage jusqu'à la mise en production.
-        </p>
-        <div class="hero__cta">
-          <a class="btn" href="#contact">Me contacter</a>
-          <a class="btn btn--ghost" href="#experience">Voir mon parcours</a>
+    <!-- Hero plein écran : nom en très grand, sculptures 3D en arrière-plan -->
+    <section class="hero" aria-label="Présentation">
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__inner">
+        <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>Ingénieur senior intégration logicielle · Afriland First Bank</p>
+        <h1 class="hero__name reveal">
+          <span class="hero__line">Osée</span>
+          <span class="hero__line hero__line--it"><em>Eboua Epane</em></span>
+        </h1>
+        <div class="hero__bottom reveal">
+          <div class="hero__text">
+            <p class="hero__lead">
+              Chef de projet IT et transformation digitale, <strong>Certified Scrum Master</strong>.
+              Je pilote des projets d'intégration logicielle, de digitalisation et d'automatisation en environnement bancaire,
+              du cadrage jusqu'à la mise en production.
+            </p>
+            <div class="hero__cta">
+              <a class="btn" href="#contact">Me contacter</a>
+              <a class="btn btn--ghost" href="#projets">Voir les projets</a>
+            </div>
+          </div>
+          <div class="hero__id">
+            <picture class="hero__photo">
+              <source srcset="assets/img/profil.webp" type="image/webp">
+              <img src="assets/img/profil.jpg" width="800" height="800" alt="Portrait d'Osée Eboua Epane">
+            </picture>
+            <div class="hero__badge">
+              <span class="hero__badge-k">Certification</span>
+              <span class="hero__badge-v">Certified Scrum Master<br>Scrum Alliance</span>
+            </div>
+            <ul class="hero__meta">
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                Yaoundé, Cameroun
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                7 ans d'expérience et plus
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                Français · Anglais
+              </li>
+            </ul>
+          </div>
         </div>
-        <ul class="hero__meta">
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-            Yaoundé, Cameroun
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-            Plus de 7 ans d'expérience
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-            Français · Anglais
-          </li>
-        </ul>
       </div>
-      <div class="hero__photo reveal">
-        <picture>
-          <source srcset="assets/img/profil.webp" type="image/webp">
-          <img src="assets/img/profil.jpg" width="800" height="800" alt="Portrait d'Osée Eboua Epane">
-        </picture>
-        <div class="hero__badge">
-          <span class="hero__badge-k">Certification</span>
-          <span class="hero__badge-v">Certified Scrum Master · Scrum Alliance</span>
-        </div>
-      </div>
+      <a class="hero__scroll" href="#profil" aria-label="Aller au profil"><span>Défiler</span></a>
     </section>
+
+    <!-- Bandeau typographique -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Chef de projet IT</span><i>✳</i><span class="o">Scrum Master</span><i>✳</i><span>Intégration logicielle</span><i>✳</i><span class="o">DevOps</span><i>✳</i><span>Transformation digitale</span><i>✳</i>
+        <span>Chef de projet IT</span><i>✳</i><span class="o">Scrum Master</span><i>✳</i><span>Intégration logicielle</span><i>✳</i><span class="o">DevOps</span><i>✳</i><span>Transformation digitale</span><i>✳</i>
+      </div>
+    </div>
 
     <!-- Profil -->
     <section class="section wrap" id="profil" aria-labelledby="profil-title">
@@ -138,7 +155,7 @@
           </p>
         </div>
         <dl class="stats">
-          <div><dt>7 ans +</dt><dd>De pilotage et de livraison de projets IT</dd></div>
+          <div><dt>7<sup>+</sup></dt><dd>Années de pilotage et de livraison de projets IT</dd></div>
           <div><dt>2023</dt><dd>Prix du Meilleur Projet Innovant du SI, Afriland First Bank</dd></div>
           <div><dt>19</dt><dd>Projets présentés ci-dessous, web, mobile et backend</dd></div>
         </dl>
@@ -307,12 +324,10 @@
     </section>
 
     <!-- Projets -->
-    <section class="section wrap" id="projets" aria-labelledby="work-title">
-      <div class="section__head section__head--row reveal">
-        <div>
-          <p class="kicker">04 — Projets</p>
-          <h2 id="work-title">Projets et réalisations</h2>
-        </div>
+    <section class="section section--projects" id="projets" aria-labelledby="work-title">
+      <div class="section__head wrap reveal">
+        <p class="kicker">04 — Projets</p>
+        <h2 id="work-title" class="mega">Projets <em>&amp; réalisations</em></h2>
         <div class="filters" role="group" aria-label="Filtrer les projets">
           <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Tous</button>
           <button type="button" class="filter" data-filter="app" aria-pressed="false">Applications web</button>
@@ -323,8 +338,36 @@
         </div>
       </div>
 
+      <div class="stage-wrap">
+      <div class="stage" id="stage" role="region" aria-roledescription="carrousel" aria-label="Projets en 3D" tabindex="0">
+        <canvas class="stage__canvas" aria-hidden="true"></canvas>
+        <p class="stage__hint" aria-hidden="true">Glisser pour parcourir · cliquer pour ouvrir</p>
+        <div class="stage__overlay">
+          <div class="stage__text">
+            <p class="stage__meta"><span class="stage__count"><span class="stage__index">01</span> / <span class="stage__total">19</span></span><span class="stage__type"></span></p>
+            <h3 class="stage__title" aria-live="polite"></h3>
+            <p class="stage__summary"></p>
+          </div>
+          <div class="stage__actions">
+            <button type="button" class="icon-btn stage__nav" data-dir="-1" aria-label="Projet précédent">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+            </button>
+            <button type="button" class="btn stage__open" data-open="">Voir le projet</button>
+            <button type="button" class="icon-btn stage__nav" data-dir="1" aria-label="Projet suivant">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="stage__progress" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+      </div>
+
+      <div class="wrap projects-list">
+      <p class="list-title reveal">Tous les projets, en liste</p>
+
       <ul class="projects" id="projects"></ul>
       <noscript><p class="muted">Activez JavaScript pour afficher les projets.</p></noscript>
+      </div>
     </section>
 
     <!-- Contact -->
@@ -362,7 +405,8 @@
       <div class="contact reveal">
         <div class="contact__text">
           <p class="kicker">06 — Contact</p>
-          <h2 id="contact-title">Un poste, une mission ou un projet&nbsp;?</h2>
+          <h2 id="contact-title" class="mega mega--contact">Parlons&#8209;en<span>.</span></h2>
+          <p class="contact__sub">Un poste, une mission ou un projet&nbsp;?</p>
           <p>
             Je réponds en général dans la journée. Pour un projet, dites-moi en quelques lignes ce que vous voulez construire,
             vos délais, et joignez votre cahier des charges si vous en avez un.
@@ -447,5 +491,7 @@
   </dialog>
 
   <script src="assets/js/main.js" defer></script>
+  <script type="module" src="assets/js/scenes.js"></script>
+  <script nomodule>document.documentElement.className += ' no-webgl';</script>
 </body>
 </html>
